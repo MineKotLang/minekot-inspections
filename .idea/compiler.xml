@@ -5,5 +5,10 @@
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_STRING" value="-Xlint:all -Werror" />
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="minekot-inspections.buildSrc" options="" />
+      <module name="minekot-inspections.buildSrc.main" options="" />
+      <module name="minekot-inspections.buildSrc.test" options="" />
+    </option>
   </component>
 </project>

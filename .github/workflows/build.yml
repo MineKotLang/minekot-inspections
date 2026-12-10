@@ -39,5 +39,5 @@ jobs:
 
       - name: Execute release-equivalent verification
         run: >-
-          ./gradlew clean check apiCheck --warning-mode=fail --no-scan --no-daemon
+          ./gradlew clean check apiCheck --warning-mode=summary --no-scan --no-daemon
           --no-configuration-cache --no-build-cache

@@ -1,0 +1,212 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "id": "hdr_inspections_main",
+      "type": "header",
+      "alt": "header",
+      "state": {
+        "preset": "transparent",
+        "title": "MineKot Inspections",
+        "subtitle": "Frozen inspection SPI, adapters, and verified dynamic rule loading.",
+        "logo": "false",
+        "logoColor": "",
+        "size": "banner",
+        "mode": "dark",
+        "theme": "",
+        "align": "center",
+        "font": "jetbrains-mono",
+        "border": true,
+        "watermark": false,
+        "image": "",
+        "overlay": "",
+        "brand": ""
+      }
+    },
+    {
+      "id": "badges_inspections_core",
+      "type": "badges",
+      "align": "center",
+      "badges": [
+        {
+          "id": "badge_kotlin",
+          "alt": "Kotlin",
+          "state": {
+            "path": "/badge/KOTLIN-v2.5.0.svg",
+            "variant": "default",
+            "size": "sm",
+            "theme": "_none",
+            "mode": "dark",
+            "font": "jetbrains-mono",
+            "format": "svg",
+            "split": true,
+            "logo": "kotlin",
+            "logoColor": "ffffff",
+            "label": "",
+            "color": "7F52FF",
+            "labelColor": "",
+            "gradient": "",
+            "valueColor": "ffffff",
+            "labelTextColor": "ffffff",
+            "labelOpacity": "",
+            "brand": "",
+            "linkUrl": "https://kotlinlang.org/"
+          }
+        },
+        {
+          "id": "badge_gradle",
+          "alt": "Gradle",
+          "state": {
+            "path": "/badge/GRADLE-v9.9.4.svg",
+            "variant": "default",
+            "size": "sm",
+            "theme": "_none",
+            "mode": "dark",
+            "font": "jetbrains-mono",
+            "format": "svg",
+            "split": true,
+            "logo": "gradle",
+            "logoColor": "ffffff",
+            "label": "",
+            "color": "38b3c2",
+            "labelColor": "",
+            "gradient": "",
+            "valueColor": "ffffff",
+            "labelTextColor": "ffffff",
+            "labelOpacity": "",
+            "brand": "",
+            "linkUrl": "https://gradle.org/"
+          }
+        },
+        {
+          "id": "badge_jdk",
+          "alt": "JDK",
+          "state": {
+            "path": "/badge/JDK-v21.svg",
+            "variant": "default",
+            "size": "sm",
+            "theme": "_none",
+            "mode": "dark",
+            "font": "jetbrains-mono",
+            "format": "svg",
+            "split": true,
+            "logo": "eclipseadoptium",
+            "logoColor": "",
+            "label": "",
+            "color": "dd891d",
+            "labelColor": "",
+            "gradient": "",
+            "valueColor": "ffffff",
+            "labelTextColor": "ffffff",
+            "labelOpacity": "",
+            "brand": "",
+            "linkUrl": "https://adoptium.net/temurin/releases/"
+          }
+        },
+        {
+          "id": "badge_detekt",
+          "alt": "Detekt",
+          "state": {
+            "path": "/badge/DETEKT-v2.0.0--alpha.6.svg",
+            "variant": "default",
+            "size": "sm",
+            "theme": "_none",
+            "mode": "dark",
+            "font": "jetbrains-mono",
+            "format": "svg",
+            "split": true,
+            "logo": "ri:TbBrandKotlin",
+            "logoColor": "",
+            "label": "",
+            "color": "f2f2f2",
+            "labelColor": "",
+            "gradient": "",
+            "valueColor": "f2f2f2",
+            "labelTextColor": "18181b",
+            "labelOpacity": "",
+            "brand": "",
+            "linkUrl": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "badges_inspections_license",
+      "type": "badges",
+      "align": "center",
+      "badges": [
+        {
+          "id": "badge_license",
+          "alt": "License",
+          "state": {
+            "path": "/badge/LICENSE-Apache%20v2.svg",
+            "variant": "default",
+            "size": "xs",
+            "theme": "_none",
+            "mode": "dark",
+            "font": "jetbrains-mono",
+            "format": "svg",
+            "split": true,
+            "logo": "ri:FaBalanceScale",
+            "logoColor": "",
+            "label": "",
+            "color": "007EC6",
+            "labelColor": "",
+            "gradient": "",
+            "valueColor": "ffffff",
+            "labelTextColor": "ffffff",
+            "labelOpacity": "",
+            "brand": "",
+            "linkUrl": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "md_inspections_overview",
+      "type": "markdown",
+      "content": "### Overview\n\n`minekot-inspections` provides frozen host-neutral inspection contracts, verified dynamic rule loading, and adapters for Detekt and IntelliJ IDEA. Concrete MineKot checks live in the independently released [`minekot-rules`](https://github.com/MineKotLang/minekot-rules) repository.\n\n#### Modules\n\n- **`minekot-inspections-core`:** Immutable descriptors, policy, findings, guarded corrections, file-scoped sessions, catalog defaults, and optional semantic capabilities over Kotlin PSI.\n- **`minekot-inspections-detekt`:** Converts one catalog generation into Detekt rules and deterministic guarded correction rounds.\n- **`minekot-inspections-idea`:** Exposes one static IntelliJ inspection with packaged batch-report documentation, native previews, suppression mapping, generation draining, and project-scoped lifecycle boundaries.\n- **`minekot-inspections-loader`:** PSI-free artifact, manifest, compatibility, cache, and resolver contracts.\n- **`minekot-inspections-loader-runtime`:** Verifies signed releases, validates thin JARs, and manages content-addressed storage, locks, leases, activation records, and rollback state."
+    },
+    {
+      "id": "md_inspections_divider_1",
+      "type": "markdown",
+      "content": "---"
+    },
+    {
+      "id": "md_inspections_boundaries",
+      "type": "markdown",
+      "content": "### Host Boundaries\n\n`minekot-toolchain` hosts Gradle and Detekt execution. `minekot-toolkit` hosts IntelliJ analysis, UI, activation, and dynamic plugin lifecycle. Both supply host-owned semantic facts through optional core capabilities; rules receive only immutable values and Kotlin PSI valid for the active session.\n\nDownloaded catalogs, visitors, PSI, analysis objects, classloaders, exceptions, and rule-defined values cannot survive a session boundary. Diagnostics and quick fixes retain only core value types."
+    },
+    {
+      "id": "md_inspections_divider_2",
+      "type": "markdown",
+      "content": "---"
+    },
+    {
+      "id": "md_inspections_compatibility",
+      "type": "markdown",
+      "content": "### Compatibility\n\nSPI major 1 constructors remain frozen. New behavior uses additive capability interfaces. `MineKotInspectionCatalogDefaults` lets newer catalogs declare safe activation, lifecycle, replacement, and severity recommendations while old catalogs remain enabled by default.\n\nCommitted API declarations are release-review evidence generated by the Kotlin binary compatibility validator. Run `apiCheck` to reject accidental ABI drift; run `apiDump` only for an intentional reviewed API addition."
+    },
+    {
+      "id": "md_inspections_divider_3",
+      "type": "markdown",
+      "content": "---"
+    },
+    {
+      "id": "md_inspections_verification",
+      "type": "markdown",
+      "content": "### Verification\n\n```bash\n./gradlew check apiCheck --no-scan --no-configuration-cache\n```\n\nSee [TESTING.md](./TESTING.md) for release evidence. Release maintainers must follow [RELEASING.md](./RELEASING.md). Pull requests and pushes to `master` run the same API, test, and staged-publication checks used by the protected Maven release workflow."
+    },
+    {
+      "id": "md_inspections_divider_4",
+      "type": "markdown",
+      "content": "---"
+    },
+    {
+      "id": "md_inspections_license",
+      "type": "markdown",
+      "content": "### License\n\nApache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE)."
+    }
+  ],
+  "themeAware": false
+}

@@ -4,15 +4,27 @@
   <component name="GradleSettings">
     <option name="linkedExternalProjectsSettings">
       <GradleProjectSettings>
+        <compositeConfiguration>
+          <compositeBuild compositeDefinitionSource="SCRIPT">
+            <builds>
+              <build path="$PROJECT_DIR$/buildSrc" name="buildSrc">
+                <projects>
+                  <project path="$PROJECT_DIR$/buildSrc" />
+                </projects>
+              </build>
+            </builds>
+          </compositeBuild>
+        </compositeConfiguration>
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
         <option name="modules">
           <set>
             <option value="$PROJECT_DIR$" />
-            <option value="$PROJECT_DIR$/minekot-inspections-core" />
-            <option value="$PROJECT_DIR$/minekot-inspections-detekt" />
-            <option value="$PROJECT_DIR$/minekot-inspections-idea" />
-            <option value="$PROJECT_DIR$/minekot-inspections-loader" />
-            <option value="$PROJECT_DIR$/minekot-inspections-loader-runtime" />
+            <option value="$PROJECT_DIR$/buildSrc" />
+            <option value="$PROJECT_DIR$/src/core" />
+            <option value="$PROJECT_DIR$/src/detekt" />
+            <option value="$PROJECT_DIR$/src/idea" />
+            <option value="$PROJECT_DIR$/src/loader" />
+            <option value="$PROJECT_DIR$/src/loader-runtime" />
           </set>
         </option>
         <option name="resolveExternalAnnotations" value="true" />
